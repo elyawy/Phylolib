@@ -50,7 +50,7 @@ public:
 		MDOUBLE len=0.0;
 		if (weights == NULL) {
 			for (size_t i = 0; i < pS1Base->seqLen() ; ++i) {
-				if ((*pS1Base)[i]<0 || (*pS2Base)[i]<0) continue; //gaps and missing data.
+				if (!pS1Base->isSpecific(i) || !pS2Base->isSpecific(i)) continue; //gaps and missing data.
 				len+=1.0;
 				if ((*pS1Base)[i] != (*pS2Base)[i]) p++;
 			}
@@ -58,7 +58,7 @@ public:
 			else p = p/len;
 		} else {
 			for (size_t i = 0; i < pS1Base->seqLen() ; ++i) {
-				if ((*pS1Base)[i]<0 || (*pS2Base)[i]<0) continue; //gaps and missing data.
+				if (!pS1Base->isSpecific(i) || !pS2Base->isSpecific(i)) continue; //gaps and missing data.
 				len += (*weights)[i];
 				if ((*pS1Base)[i] != (*pS2Base)[i])  p+=((*weights)[i]);
 			}

@@ -155,27 +155,18 @@ void sequence::addFromString(const string& str) {
 	}
 }
 
-class particip { //A.M. What's that?
-public:
-	explicit particip()  {}
-	bool operator()(int i) {
-		return (i==-1000);
-	}
-};
-
 //removePositions: the poitions to be removed are marked as '1' in posToRemoveVec
 //all othehr positions are '0' 
 void sequence::removePositions(const vector<int> & posToRemoveVec) 
 {
 	if(posToRemoveVec.size() != seqLen())
 		errorMsg::reportError("the input vector must be same size as sequence length. in sequence::removePositions");
+	size_t kept = 0;
 	for (size_t k=0; k < posToRemoveVec.size(); ++k) {
-		if (posToRemoveVec[k] == 1) 
-			_vec[k] = -1000; // check with Tal
+		if (posToRemoveVec[k] != 1)
+			_vec[kept++] = _vec[k];
 	}
-	vector<ALPHACHAR>::iterator vec_iter;
-	vec_iter =  remove_if(_vec.begin(),_vec.end(),particip());
-	_vec.erase(vec_iter,_vec.end()); // pg 1170, primer.
+	_vec.resize(kept);
 }
 
 //return the number of sites that are specific = not unknown, nor ambiguity, nor gap (for example, for nucleotides it will true for A,C,G, or T).
