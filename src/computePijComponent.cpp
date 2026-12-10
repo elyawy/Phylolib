@@ -102,8 +102,6 @@ void computePijHomSpec::fillDistributions() {
 	for (size_t i = 0; i < _V.size(); i++) {
 		_D[i] = std::make_shared<DiscreteDistribution>(_V[i]);
 	}
-	_V.clear();
-	_V.shrink_to_fit();
 }
 
 void computePijHom::fillPij(const tree& et, const stochasticProcess& sp, int derivationOrder, bool isReversible) {
