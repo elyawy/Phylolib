@@ -7,6 +7,11 @@
 #include <cstdlib>
 using namespace std;
 
+// Number type for likelihoods is chosen at build time (see NUMBER_TYPE in CMakeLists.txt).
+// DOUBLEREP_NATIVE undefined: the safe mantissa/exponent class below.
+// DOUBLEREP_NATIVE defined: a built-in type (double or long double).
+#ifndef DOUBLEREP_NATIVE
+
 
 
 // doubleRepMantisa enables working with much larger or smaller numbers than normally possible
@@ -313,5 +318,12 @@ inline doubleRepMantisa sqrt(const doubleRepMantisa& d) {
 
 
 //inline const MDOUBLE convert (const MDOUBLE d) const  {return(d);}
+
+#else
+
+typedef DOUBLEREP_NATIVE doubleRepMantisa;
+inline MDOUBLE convert(doubleRepMantisa a) {return a;}
+
+#endif // DOUBLEREP_NATIVE
 
 #endif

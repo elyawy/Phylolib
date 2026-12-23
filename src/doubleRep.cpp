@@ -1,5 +1,6 @@
-
 #include "../includes/doubleRep.h"
+
+#ifndef DOUBLEREP_NATIVE
 
 doubleRepMantisa::doubleRepMantisa(MDOUBLE mantissa, int expon){
 	_mantissa=mantissa;
@@ -66,3 +67,4 @@ istream& operator>>(istream &in, doubleRepMantisa& a) {
   return in;
 }
 
+#endif // DOUBLEREP_NATIVE
